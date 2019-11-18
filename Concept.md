@@ -1,0 +1,1 @@
+My concept for Frontend Data is
