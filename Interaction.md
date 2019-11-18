@@ -1,1 +1,1 @@
-[Dragable map](https://bl.ocks.org/mbostock/2206590)
+[Zoomable map](https://bl.ocks.org/mbostock/2206590)
