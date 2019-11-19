@@ -6,6 +6,13 @@ The main focus of this visualisation will be to show the amount of objects origi
 
 ### Concept iteration
 
+I ran into a problem whilst trying to get my data with SPARQL. Tokyo has the vast major of the Japanese objects. This would make for a very one-sided visualisation. So I started to brainstorm on a solution.
+
 ![](https://github.com/RobinFrugte97/frontend-data/blob/master/src/images/brainstorming.jpg)
+
+I come up with a couple of solutions:
+- I could make a filter function that shows a state without Tokyo in it. This would give a better perspective.
+- I could pick a different country that has a better balance.
+- I could set a maximum scale to the circles so that Tokyo would not be abnormally large respectively.
 
 ![](https://github.com/RobinFrugte97/frontend-data/blob/master/src/images/dataResult.png)
