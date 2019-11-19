@@ -4,6 +4,6 @@ The main focus of this visualisation will be to show the amount of objects origi
 
 ![](https://github.com/RobinFrugte97/frontend-data/blob/master/src/images/eersteSchets.jpg)
 
-### Concept itteration
+### Concept iteration
 
 ![](https://github.com/RobinFrugte97/frontend-data/blob/master/src/images/brainstorming.jpg)
