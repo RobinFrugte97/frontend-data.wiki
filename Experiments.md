@@ -85,3 +85,51 @@ function adjustCirclesToZoomLevel(zoomLevel) {
 ```
 
 The same scale is used for the circles in the main draw function. Some hard coding is used to prevent the circles from being either too large, or too small. I divide the circle size by the current Zoomlevel, which works to a certain extend. I need to limit the zoom to prevent the circles from bugging out.
+
+## Update pattern
+
+```javascript
+function drawRegionCircles(data, projection) {
+    let scale = d3.scaleLinear().domain([5, 175]).range([0, 1])
+    console.log("Drawing objects on the map..")
+    let circles = d3.select("g").selectAll("circle")
+            .data(data)
+        // update any changes before continuing
+        circles
+            .transition()
+            .attr("cx", function (d) { return projection([d.long, d.lat])[0] })
+            .attr("cy", function (d) { return projection([d.long, d.lat])[1] })
+            .attr("r", 0)
+            .transition()
+            .attr("r", d => {
+                if (scale(d.objects * 2) > 150) {
+                    return 50
+                } else if (scale(d.objects * 2) < 1) {
+                    return 5
+                } else {
+                    return scale(d.objects * 2)
+                }
+            })
+        // enter the circles    
+        circles.enter()
+            .append("circle")
+            .attr("cx", function (d) { return projection([d.long, d.lat])[0] })
+            .attr("cy", function (d) { return projection([d.long, d.lat])[1] })
+            .attr("r", d => {
+                if (scale(d.objects * 2) > 150) {
+                    return 50
+                } else if (scale(d.objects * 2) < 1) {
+                    return 5
+                } else {
+                    return scale(d.objects * 2)
+                }
+            })
+            .on("click", function(d){
+                narrower(d, projection)
+            })
+        // remove any surplus of circles    
+        circles
+            .exit().remove()
+}
+```
+At first I was trying to separate the update part of the pattern in a separate function. I did not fully understand how the update pattern worked.
