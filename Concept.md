@@ -16,3 +16,11 @@ I come up with a couple of solutions:
 - I could set a maximum scale to the circles so that Tokyo would not be abnormally large respectively.
 
 ![](https://github.com/RobinFrugte97/frontend-data/blob/master/src/images/dataResult.png)
+
+This is the data I'm getting from my SPARQL query. It consists of:
+- All regions with objects in Japan
+- The geocoordinates of the region
+- The amount of objects in that region
+- All cities withing on of these regions with objects
+- Geocoordinates of the cities
+- Amount of objects in the cities
