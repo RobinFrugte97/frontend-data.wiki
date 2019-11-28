@@ -6,6 +6,7 @@
 
 The old data is very unorganized. I wanted to have a list of all regions, without duplicates, and a list of all the cities within each region.
 
+### The function
 
 ```javascript
 function reMap(data) {
@@ -37,6 +38,9 @@ function reMap(data) {
     }, [])
 }
 ```
+Using reduce I'm putting my old data in new object templates. Reduce adds all cities of the same region to the same array within that region object. It check if the region is already in the new data, if so, add the cities to the existing one, if not, add it to the new array.
+
+
 ### New data
 
 After remapping the data with the reduce method, the data now looks like this:
