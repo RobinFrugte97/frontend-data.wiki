@@ -24,3 +24,9 @@ This is the data I'm getting from my SPARQL query. It consists of:
 - All cities withing on of these regions with objects
 - Geocoordinates of the cities
 - Amount of objects in the cities
+
+## Finished project after two weeks
+
+You can now interact with the map. You can click on a region to see how the objects are divided within that region. You can somewhat drag the map, and you can zoom in if you want to. There is a legend to provide some context to the circle sizes. The user has feedback of what region they are currently in with a text header.
+
+![](https://github.com/RobinFrugte97/frontend-data/blob/master/src/images/fdHome.png)
