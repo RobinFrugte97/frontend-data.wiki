@@ -60,3 +60,28 @@ function reMap(data) {
     }, [])
 }
 ```
+
+## Scaling circles
+
+I tried to make it so that when you zoom in on the map, the circles stay about the same size. This way you can keep overview of the visualisation and the legend stays correct.
+
+```javascript
+// adjusts the circles to the zoomlevel
+function adjustCirclesToZoomLevel(zoomLevel) {
+    let scale = d3.scaleLinear().domain([5, 175]).range([0, 1])
+    let g = d3.select("g")
+    g.selectAll('circle')
+        .attr('r', d => {
+            if (scale(d.objects * 2 /zoomLevel) > 200) {
+                return 50
+            } else if (scale(d.objects * 2 /zoomLevel) < 1) {
+                return 5
+            } else {
+                return scale(d.objects * 2 / zoomLevel)
+            }
+        })
+        .style("stroke-width", .3 / zoomLevel+"em")
+}
+```
+
+The same scale is used for the circles in the main draw function. Some hard coding is used to prevent the circles from being either too large, or too small. I divide the circle size by the current Zoomlevel, which works to a certain extend. I need to limit the zoom to prevent the circles from bugging out.
