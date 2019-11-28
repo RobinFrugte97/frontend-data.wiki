@@ -33,3 +33,41 @@ function regionLabel(d) {
 ```
 
 This function updates the text on the screen to represent the selected region. This is feedback for the user.
+
+### Zooming
+
+You can zoom in on the chart to get a clearer image.
+
+```javascript
+let zoom = d3.zoom()
+    .scaleExtent([1 / 2, 3])
+    .on("zoom", zoomed)
+
+function zoomed() {
+    let chartContainer = d3.select("#mainG")    
+    chartContainer.attr('transform', 'translate(' +d3.event.transform.x+', '+d3.event.transform.y+') scale('+d3.event.transform.k+')');
+    adjustCirclesToZoomLevel(d3.event.transform.k);
+};
+```
+
+This zoom function adjusts the scale and position of the chart when zooming.
+
+```javascript
+function adjustCirclesToZoomLevel(zoomLevel) {
+    let scale = d3.scaleLinear().domain([5, 175]).range([0, 1])
+    let g = d3.select("g")
+    g.selectAll('circle')
+        .attr('r', d => {
+            if (scale(d.objects * 2 /zoomLevel) > 200) {
+                return 50
+            } else if (scale(d.objects * 2 /zoomLevel) < 1) {
+                return 5
+            } else {
+                return scale(d.objects * 2 / zoomLevel)
+            }
+        })
+        .style("stroke-width", .3 / zoomLevel+"em")
+}
+```
+
+To ensure the circles stay the correct size, this function adjusts them when zooming. It calculates the radius based on the zoomlevel of the chart.
